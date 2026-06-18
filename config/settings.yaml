@@ -1,0 +1,48 @@
+api:
+  # 视觉层：阿里云百炼
+  visual:
+    key: "sk-29ba85ba6bea48afb71ca8596084c5cc"
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model: "qwen-vl-max"
+    timeout: 45
+    max_retries: 3
+
+  # 分析层：DeepSeek
+  analysis:
+    key: "sk-327c43b016be465e8b64801958ffd98e"
+    base_url: "https://api.deepseek.com/v1"
+    model: "deepseek-chat"
+    temperature: 0.3
+    timeout: 30
+
+paths:
+  root: "E:\\AKO_drawing_inspector"
+  knowledge_base: "E:\\AKO_drawing_inspector\\knowledge_base"
+  codes: "E:\\AKO_drawing_inspector\\knowledge_base\\codes"
+  vectors: "E:\\AKO_drawing_inspector\\knowledge_base\\vectors"
+  test_drawings: "E:\\AKO_drawing_inspector\\test_drawings"
+  logs: "E:\\AKO_drawing_inspector\\logs"
+
+preprocessor:
+  max_resolution: 2048
+  dpi: 300
+  cad_engine: "ezdxf"
+  skp_engine: "sdk"
+  output_layers: ["structure", "annotation"]
+
+rag:
+  enabled: true
+  embedding_model: "text-embedding-v2"
+  embedding_dim: 1536
+  top_k: 3
+  chunk_size: 512
+  chunk_overlap: 128
+
+output:
+  format: ["json", "markdown"]
+  language: "zh"
+  include_raw_visual: false
+
+logging:
+  level: "INFO"
+  file: "E:\\AKO_drawing_inspector\\logs\\inspector.log"

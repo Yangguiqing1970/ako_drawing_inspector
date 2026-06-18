@@ -1,0 +1,24 @@
+# Core dependencies
+openai>=1.0.0
+PyYAML>=6.0
+Pillow>=9.0.0
+numpy>=1.21.0
+scikit-learn>=1.0.0
+
+# PDF processing (optional)
+pdf2image>=1.16.0
+PyMuPDF>=1.22.0
+
+# CAD processing (optional)
+ezdxf>=1.1.0
+matplotlib>=3.5.0
+
+# RAG (future)
+# faiss-cpu>=1.7.0
+# numpy>=1.21.0
+
+# CLI
+argparse
+
+# Logging (built-in)
+# logging
